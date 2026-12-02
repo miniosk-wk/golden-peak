@@ -34,7 +34,7 @@ npm run build                        # 产出 dist/
 **注意**
 
 - GitHub 定时任务高峰期会延迟几分钟到十几分钟；仓库 60 天没有提交时，GitHub 会自动停用定时任务，需要到 Actions 页重新启用。
-- 默认域名 `*.edgeone.dev` / `*.edgeone.app` 可能带访问令牌、有时效；长期使用建议绑定自己的域名（HTTPS 由 EdgeOne 自动签发，Service Worker / 添加到主屏才可用）。
+- **必须绑定自己的域名。** 默认域名 `*.edgeone.dev` 只能预览：链接要带 `eo_token`，几分钟内过期，不带或过期都返回 401（2026-12-02 国内手机实测）。`overseas` 项目带令牌时国内手机能打开，所以绑域名后无需备案。HTTPS 证书由 EdgeOne 自动签发，Service Worker / 添加到主屏可用。
 - 本机手动发布（不经过 GitHub）：`npm run build && cd dist && npx edgeone makers deploy . -n golden-peak -a overseas -t <Token> --skip-ai-gateway-sync`
 
 ## 部署 · 香港轻量服务器（付费，免备案）
