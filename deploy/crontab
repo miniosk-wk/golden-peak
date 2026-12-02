@@ -1,0 +1,2 @@
+# 每小时第 10 分钟抓取一次（容器内时区为 UTC，分钟数不受影响）
+10 * * * * cd /app && npx tsx fetcher/run.ts >> /var/log/fetch.log 2>&1

@@ -1,0 +1,75 @@
+# 方案 A：GitHub Actions 每小时抓取 Open-Meteo → 打包 → 发布到 EdgeOne Makers（Pages）
+# 需要在仓库 Settings → Secrets and variables → Actions 里配置：
+#   Secret   EDGEONE_API_TOKEN   EdgeOne 控制台 → Makers → API Token
+#   Variable EDGEONE_PROJECT     （可选）项目名，默认 golden-peak
+#   Variable EDGEONE_AREA        （可选）首次创建项目时的加速区域 overseas/global，默认 overseas
+# 抓取全部失败时本次任务失败、不发布，线上保留上一版数据。
+name: 抓取并部署
+
+on:
+  schedule:
+    - cron: '10 * * * *' # 每小时第 10 分钟（UTC）；GitHub 定时任务高峰期可能延迟几分钟到十几分钟
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 检查密钥
+        env:
+          EDGEONE_API_TOKEN: ${{ secrets.EDGEONE_API_TOKEN }}
+        run: |
+          if [ -z "$EDGEONE_API_TOKEN" ]; then
+            echo "::error::缺少 Secret EDGEONE_API_TOKEN，见 README『部署 · 方案 A』"
+            exit 1
+          fi
+
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm test
+
+      # 集合预报每 3 小时才真正拉一次，其余时间用上一轮缓存
+      - name: 恢复集合预报缓存
+        uses: actions/cache/restore@v5
+        with:
+          path: fetcher/.cache
+          key: ens-${{ github.run_id }}
+          restore-keys: ens-
+
+      - name: 抓取
+        run: npm run fetch
+
+      - name: 保存集合预报缓存
+        if: always() && hashFiles('fetcher/.cache/ensemble.json') != ''
+        uses: actions/cache/save@v5
+        with:
+          path: fetcher/.cache
+          key: ens-${{ hashFiles('fetcher/.cache/ensemble.json') }}
+
+      - run: npm run build
+
+      - name: 发布到 EdgeOne
+        env:
+          EDGEONE_API_TOKEN: ${{ secrets.EDGEONE_API_TOKEN }}
+          PROJECT: ${{ vars.EDGEONE_PROJECT || 'golden-peak' }}
+          AREA: ${{ vars.EDGEONE_AREA || 'overseas' }}
+        # 在 dist 里执行，只上传静态文件；跳过 AI Gateway 同步，避免往发布目录写 .env
+        working-directory: dist
+        run: npx -y edgeone@1.7.7 makers deploy . -n "$PROJECT" -a "$AREA" -t "$EDGEONE_API_TOKEN" --skip-ai-gateway-sync

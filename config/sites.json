@@ -1,0 +1,103 @@
+{
+  "_comment": "机位与主峰配置。加机位只改这里，不改代码。坐标来源写在每个机位的 source 字段。query 为机位与主峰连线的中点（预报查询点）。photo.peak_y 是照片里峰顶所在的纵向比例（0=顶，1=底），用于把云层特效叠到峰顶高度。",
+  "peaks": [
+    {
+      "id": "namjagbarwa",
+      "name": "南迦巴瓦",
+      "lat": 29.6313,
+      "lon": 95.0549,
+      "elevation": 7782
+    },
+    {
+      "id": "kawagebo",
+      "name": "卡瓦格博",
+      "lat": 28.4383,
+      "lon": 98.6833,
+      "elevation": 6740
+    }
+  ],
+  "sites": [
+    {
+      "id": "suosong",
+      "name": "索松村",
+      "peak": "namjagbarwa",
+      "lat": 29.5766,
+      "lon": 94.8917,
+      "elevation": 3100,
+      "query": { "lat": 29.60395, "lon": 94.9733 },
+      "peak_light_altitude": -2.0,
+      "climate_station": "linzhi",
+      "photo": { "file": "suosong.jpg", "peak_y": 0.2, "position": "center 30%" },
+      "source": "OpenStreetMap（文档已核实）"
+    },
+    {
+      "id": "zhibai",
+      "name": "直白村",
+      "peak": "namjagbarwa",
+      "lat": 29.6176,
+      "lon": 94.9394,
+      "elevation": 2990,
+      "query": { "lat": 29.62445, "lon": 94.99715 },
+      "peak_light_altitude": -2.0,
+      "climate_station": "linzhi",
+      "photo": { "file": "suosong.jpg", "peak_y": 0.2, "position": "center 30%" },
+      "photo_note": "暂无直白村实景，借用同一主峰的索松村照片",
+      "source": "OpenStreetMap（文档已核实）"
+    },
+    {
+      "id": "sejila",
+      "name": "色季拉山口",
+      "peak": "namjagbarwa",
+      "lat": 29.6106,
+      "lon": 94.6519,
+      "elevation": 4560,
+      "query": { "lat": 29.62095, "lon": 94.8534 },
+      "peak_light_altitude": -2.0,
+      "climate_station": "linzhi",
+      "photo": { "file": "sejila.jpg", "peak_y": 0.34, "position": "center 35%" },
+      "source": "OpenStreetMap node 8795758950「南迦巴瓦观景台」 https://www.openstreetmap.org/node/8795758950 ；山口 node 298164816 标注 ele=4556 https://www.openstreetmap.org/node/298164816 ；海拔取 Open-Meteo 高程接口 4560 m（文档原写约 4,700 m，路牌常见 4,728 m 指公路最高点）"
+    },
+    {
+      "id": "feilaisi",
+      "name": "飞来寺观景台",
+      "peak": "kawagebo",
+      "lat": 28.447,
+      "lon": 98.881,
+      "elevation": 3450,
+      "query": { "lat": 28.44265, "lon": 98.78215 },
+      "peak_light_altitude": -2.0,
+      "climate_station": "deqin",
+      "photo": { "file": "feilaisi.jpg", "peak_y": 0.3, "position": "center 30%" },
+      "source": "维基百科、GeoNames（文档已核实）"
+    },
+    {
+      "id": "wunongding",
+      "name": "雾浓顶观景台",
+      "peak": "kawagebo",
+      "lat": 28.4501,
+      "lon": 98.911,
+      "elevation": 3560,
+      "query": { "lat": 28.4442, "lon": 98.79715 },
+      "peak_light_altitude": -2.0,
+      "climate_station": "deqin",
+      "photo": { "file": "wunongding.jpg", "peak_y": 0.08, "position": "center 20%" },
+      "source": "OpenStreetMap node 551208116「雾浓顶观景台」 https://www.openstreetmap.org/node/551208116 ；海拔取 Open-Meteo 高程接口 3560 m（90 m 网格，现场可能有 ±50 m 偏差）"
+    }
+  ],
+  "climate_stations": {
+    "linzhi": {
+      "name": "林芝站",
+      "elevation": 2992,
+      "monthly_tmin": [null, null, null, null, null, null, null, null, null, null, null, -3.8],
+      "monthly_tmax": [null, null, null, null, null, null, null, null, null, null, null, 10.3],
+      "_todo": "其余月份待补齐"
+    },
+    "deqin": {
+      "name": "德钦站",
+      "elevation": 3319,
+      "monthly_tmin": [null, null, null, null, null, null, null, null, null, null, null, -5.4],
+      "monthly_tmax": [null, null, null, null, null, null, null, null, null, null, null, 7.4],
+      "_todo": "其余月份待补齐"
+    }
+  }
+}

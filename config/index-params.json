@@ -1,0 +1,46 @@
+{
+  "_comment": "金山指数的全部阈值与权重。代码只从这里读取，不写死数字。三期按实地记录回测后再调整。",
+  "window_minutes": 20,
+  "front_lit_angle_deg": 120,
+  "mid_cloud_max": 30,
+  "precip_max_mm": 0.1,
+  "panorama_clear_max": 30,
+  "cloud_sea_low_min": 50,
+  "ens_total_cloud_max_when_no_mid": 30,
+  "det_weight_by_lead_day": [
+    { "from": 1, "to": 2, "w": 0.6 },
+    { "from": 3, "to": 4, "w": 0.4 },
+    { "from": 5, "to": 7, "w": 0.2 }
+  ],
+  "light_path": {
+    "distance_km": 60,
+    "cloud_max": 70,
+    "penalty": 0.7
+  },
+  "index_bins": [
+    { "min": 0.8, "index": 5, "label": "很可能" },
+    { "min": 0.6, "index": 4, "label": "值得去" },
+    { "min": 0.4, "index": 3, "label": "一半一半" },
+    { "min": 0.2, "index": 2, "label": "不太乐观" },
+    { "min": 0, "index": 1, "label": "基本无望" }
+  ],
+  "model_spread_sd": 30,
+  "trend_only_from_day": 4,
+  "low_cloud_excluded_models": ["gfs_seamless"],
+  "models": {
+    "deterministic": [
+      { "id": "ecmwf_ifs025", "name": "ECMWF IFS" },
+      { "id": "ecmwf_aifs025_single", "name": "ECMWF AIFS" },
+      { "id": "gfs_seamless", "name": "GFS" },
+      { "id": "icon_seamless", "name": "ICON" },
+      { "id": "jma_seamless", "name": "JMA" },
+      { "id": "gem_seamless", "name": "GEM" }
+    ],
+    "primary": "ecmwf_ifs025",
+    "ensemble": [
+      { "id": "ecmwf_ifs025", "name": "ECMWF 集合", "key_suffix": "ecmwf_ifs025_ensemble" },
+      { "id": "gfs025", "name": "GFS 集合", "key_suffix": "ncep_gefs025" }
+    ],
+    "ensemble_refresh_hours": 3
+  }
+}

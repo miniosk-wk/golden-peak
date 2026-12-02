@@ -1,0 +1,10 @@
+FROM node:20-alpine
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --ignore-scripts --no-audit --no-fund && npm rebuild esbuild
+COPY config ./config
+COPY fetcher ./fetcher
+COPY web/src/lib/astro.ts ./web/src/lib/astro.ts
+COPY deploy/crontab /etc/crontabs/root
+# 启动时先跑一次，再交给 crond 每小时运行
+CMD ["sh", "-c", "npx tsx fetcher/run.ts; crond -f -l 6"]

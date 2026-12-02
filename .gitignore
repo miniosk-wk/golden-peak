@@ -1,0 +1,11 @@
+node_modules
+dist
+fetcher/.cache
+climate/.cache
+public/data/forecast
+public/data/meta.json
+*.tmp-*
+.DS_Store
+.edgeone
+*.zip
+.env

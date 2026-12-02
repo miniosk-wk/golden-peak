@@ -1,0 +1,185 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', 'Hiragino Sans GB', sans-serif;
+  --color-ink: #0a0f1c;
+  --color-panel: #121a2b;
+  --color-panel2: #18223a;
+  --color-line: #243049;
+  --color-mute: #8792a8;
+  --color-gold: #f6b93b;
+  --color-gold2: #ffd98a;
+}
+
+html,
+body {
+  background: var(--color-ink);
+  color: #e8ecf4;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-feature-settings: 'tnum';
+}
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+.safe-top {
+  padding-top: max(env(safe-area-inset-top), 12px);
+}
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 8px);
+}
+
+/* ---------- 实景天气 ---------- */
+.scene-photo {
+  transform-origin: 50% 30%;
+  animation: kenburns 48s ease-in-out infinite alternate;
+  transition: filter 1.2s ease;
+}
+@keyframes kenburns {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.08) translateY(-1%);
+  }
+}
+.scene-tint {
+  transition: background 1.2s ease;
+}
+.tint-night {
+  background: linear-gradient(180deg, rgba(6, 12, 38, 0.62), rgba(8, 12, 30, 0.42) 55%, rgba(3, 5, 14, 0.7));
+}
+.tint-blue {
+  background: linear-gradient(180deg, rgba(48, 66, 140, 0.38), rgba(70, 60, 120, 0.22) 50%, rgba(10, 14, 34, 0.5));
+}
+.tint-golden {
+  background: linear-gradient(180deg, rgba(255, 170, 90, 0.14), rgba(255, 120, 60, 0.06) 45%, rgba(40, 20, 40, 0.3));
+}
+.tint-day {
+  background: linear-gradient(180deg, rgba(120, 170, 255, 0.08), transparent 50%);
+}
+.scene-glow {
+  background: radial-gradient(ellipse 55% 42% at 50% 50%, rgba(255, 176, 84, 0.6), rgba(255, 140, 60, 0.18) 55%, transparent 75%);
+  mix-blend-mode: screen;
+  animation: breathe 7s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%,
+  100% {
+    filter: brightness(0.85);
+  }
+  50% {
+    filter: brightness(1.15);
+  }
+}
+.star {
+  animation: twinkle 3s ease-in-out infinite;
+  box-shadow: 0 0 3px rgba(255, 255, 255, 0.8);
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.cloud-track {
+  animation-name: drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.scene-fog {
+  background:
+    radial-gradient(ellipse 90% 40% at 30% 55%, rgba(225, 230, 238, 0.75), transparent 70%),
+    radial-gradient(ellipse 80% 45% at 75% 40%, rgba(225, 230, 238, 0.7), transparent 70%),
+    linear-gradient(180deg, rgba(210, 216, 226, 0.55), rgba(200, 206, 218, 0.7));
+  animation: fogdrift 26s ease-in-out infinite alternate;
+}
+[data-tod='night'] .scene-fog {
+  filter: brightness(0.3);
+}
+[data-tod='blue'] .scene-fog {
+  filter: brightness(0.6);
+}
+@keyframes fogdrift {
+  from {
+    background-position: 0 0, 0 0, 0 0;
+    transform: translateX(-3%);
+  }
+  to {
+    transform: translateX(3%);
+  }
+}
+.scene-flash {
+  background: rgba(235, 240, 255, 0.85);
+  opacity: 0;
+  animation: flash 9s infinite;
+  mix-blend-mode: screen;
+}
+@keyframes flash {
+  0%,
+  61%,
+  63.5%,
+  65%,
+  100% {
+    opacity: 0;
+  }
+  62% {
+    opacity: 0.75;
+  }
+  64% {
+    opacity: 0.45;
+  }
+}
+.scene-shade {
+  background: linear-gradient(180deg, rgba(10, 15, 28, 0.35) 0%, transparent 22%, transparent 48%, rgba(10, 15, 28, 0.55) 78%, rgba(10, 15, 28, 0.92) 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-photo,
+  .cloud-track,
+  .scene-fog,
+  .star,
+  .scene-glow,
+  .scene-flash {
+    animation: none !important;
+  }
+}
+
+/* ---------- 通用 ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  line-height: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #c9d1e0;
+  white-space: nowrap;
+}
+.glass {
+  background: rgba(12, 18, 32, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
